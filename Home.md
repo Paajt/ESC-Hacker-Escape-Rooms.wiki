@@ -15,6 +15,10 @@ Vi håller kontakten under dagen för att stötta varandra
 Pratar om att eventuellt hoppa in på handledning vid behov
 Joel och Emily börjar med att parkoda
 
+
+***
+
+
 **Möte 2**
 **19e november **
 **Alla är närvarande**
@@ -28,6 +32,10 @@ Vi diskutera tags och hur vi sorterar api och diskuterar olika lösningar.
 Nu fortsätter vi med våra egna delar idag och hörs av via discord fram till nästa möte.
 Vi pratade om att det kändes svårt att granska pull requests som vi skickat in till varandra då man inte kan läsa kod tillräckligt bra än utan man litar på att den som skickat in det har kollat så allt stämmer i koden.
 
+
+***
+
+
 **Möte 3**
 **21e november **
 **Alla är närvarande**
@@ -36,6 +44,10 @@ Vi har visat varandra allas jobb för att förbereda inför muntliga redovisning
 Vi diskuterar även om hur man merga ihop alla delar på ett smidigt sätt.
 Vi bestämde oss för att merga Alfreds del först då den inte hade några konflikter innan vi löser Joels del som hade konflikter. Vi skulle hinna in och läsa och kommentera pull request på förmiddagen och sedan ses igen på eftermiddagen för att arbeta vidare.
 Joel och Emily möts kl 13 och löser merge konflikten samt knyter ihop säcken med parkodning på deras challenges del.
+
+
+***
+
 
 **Möte 4**
 **26 november**
@@ -49,6 +61,9 @@ Vi arbetar för att hinna med kvarvarande delar idag för att sedan kika på all
 Alfred börjar med att skriva manuella test på bokningsrutan.
 
 
+***
+
+
 **Möte 5**
 **28 november**
 **Alla närvarande**
@@ -58,6 +73,9 @@ Patrik fixar testet till filter idag
 Alfred formaterar alla filer idag
 Vi kör manuella tester idag inför inlämningen imorgon
 Om vi stöter på något oväntat under testningen så skriver vi till varandra direkt på discord
+
+
+***
 
 
 **Test: Loading top 3 rated challenges and loading of challenges page cards**
@@ -93,6 +111,10 @@ Right info should be:
 2.11	Button showing text: Take challenge online if online otherwise button showing: Book this room.
 3. Check that we come to booking page when we press on cards 1-30 button.
 
+
+***
+
+
 **Test: Open Booking Modal**
 
 1. Modal should open when clicking on a card button.
@@ -127,3 +149,58 @@ Right info should be:
                 8.2. A button that closes the window should be visible and continue to step 9.
 
 9. The user is returned to where they were when they clicked the card button.
+
+
+
+***
+
+**Test: Filters**
+
+*All challenges should load and be visible on the challenges.html page.*
+
+*Clicking on the “Filter challenges”-button should open filter options.*
+
+*Clicking on the X in top right corner of filter box should close filter options.*
+
+1.  **By type:**
+    1.  Checking online checkbox should only show online challenges.
+    2.  Checking on-site checkbox should only show onsite challenges.
+    3.  If online or on-site filter is **not** checked, show all challenges.
+    4.  Checking online **AND** on-site checkboxes should show all challenges (same as none).
+2.  **By Rating:**
+    1.  *Minimum rating (min):*
+        1.  If no stars are selected, show all challenges.
+        2.  If the 1st star is selected on min rating, remove challenges with rating \< 1.
+        3.  If the 2nd star is selected on min rating, remove challenges with rating \< 2.
+        4.  If the 3rd star is selected on min rating, remove challenges with rating \< 3.
+        5.  If the 4th star is selected on min rating, remove challenges with rating \< 4.
+        6.  If the 5th star is selected on min rating, remove challenges with rating \< 5.
+        7.  If no challenges match the min rating, show text *“No matching challenges”.*
+    2.  *Maximum rating (max):*
+        1.  If no stars are selected, show all challenges
+        2.  If the 1st star is selected on max rating, remove challenges with rating \> 1.
+        3.  If the 2nd star is selected on max rating, remove challenges with rating \> 2.
+        4.  If the 3rd star is selected on max rating, remove challenges with rating \> 3.
+        5.  If the 4th star is selected on max rating, remove challenges with rating \> 4.
+        6.  If the 5th star is selected on max rating, show all challenges.
+        7.  If no challenges match the max rating, show text *“No matching challenges”.*
+    3.  *Combine ratings (min & max):*
+        1.  If challenge rating \< min star selected and challenge rating \> max star rating selected, remove challenge.
+        2.  If no challenges match the min **AND** max rating, show text *“No matching challenges”.*
+    4.  *Override min or max rating:*
+        1.  If the min rating is higher than max rating when selected, override max rating and remove max rating to only show challenges with min rating selected.
+        2.  If the max rating is lower than min rating when selected, override min rating and remove min rating to only show challenges with max rating selected.
+        3.  If the same rating is selected when already selected, remove that rating.
+3.  **By tags:**
+    1.  Selecting a tag or multiple tags should only show challenges with selected tag/tags.
+    2.  If no challenge matches the selected tag/tags, show text *“No matching challenges”.*
+4.  **User input:**
+    1.  User input should update challenges simultaneously.
+    2.  User should be able to search challenge title with input.
+    3.  User should be able to search challenge description with input.
+    4.  User input with blank spaces before or after input should not inflict challenges shown.
+    5.  If no challenges match the input, show text *“No matching challenges”.*
+5.  **All filters should be able to combine.**
+    1.  If no challenges match the filter/filters selected, show text *“No matching challenges”.*
+    2.  If selecting a filter already selected, remove that filter.
+    3.  If all filters are removed, show all challenges.
