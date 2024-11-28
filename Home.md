@@ -79,37 +79,44 @@ Om vi stöter på något oväntat under testningen så skriver vi till varandra 
 
 
 **Test: Loading top 3 rated challenges and loading of challenges page cards**
-1.	Surf to webpage
-1.2	 Check that top 3 challenges cards is visible with right info from API-page
-Right info should be:
-1.3	 Cat image
-1.4	 Icon (online or onsite)
-1.5	 Stars representing rating numbers
-1.6	 Title
-1.7	 Text showing onsite if onsite, otherwise no text
-1.8	 Number of participants
-1.9	 Description
-1.10	Button showing text: Take challenge online if online otherwise button showing: Book this room.
 
+1.  Surf to webpage
+    1.  Check that top 3 challenges cards is visible with right info from API-page
 
-1.11	Check that we come to booking page by clicking button on card 1 
-1.12	Check that we come to booking page by clicking button on card 2
-1.13	 Check that we come to booking page by clicking button on card 3
+        **Right info should be:**
 
-2.	Click on all buttons on start page (except on cards)
+    2.  Cat image
+    3.  Icon (online or onsite)
+    4.  Stars representing rating numbers
+    5.  Title
+    6.  Text showing onsite if onsite, otherwise no text
+    7.  Number of participants
+    8.  Description
+    9.  Button showing text: Take challenge online if online otherwise button showing: Book this room.
+    10. Check that we come to booking page by clicking button on card 1
+    11. Check that we come to booking page by clicking button on card 2
+    12. Check that we come to booking page by clicking button on card 3
+2.  Click on all buttons on start page (except on cards)
+
 2.1 Check that challenges.html page loads
+
 2.2 Check that all 30 challenges cards appear on page
+
 2.3 Check that all information on cards corresponds to API-page information
-Right info should be:
-2.4	Cat image
-2.5	Icon (online or onsite)
-2.6	Stars representing rating numbers
-2.7	Title
-2.8	Text showing onsite if onsite, otherwise no text
-2.9	Number of participants
-2.10	Description
-2.11	Button showing text: Take challenge online if online otherwise button showing: Book this room.
-3. Check that we come to booking page when we press on cards 1-30 button.
+
+**Right info should be:**
+
+1.  Cat image
+    1.  Icon (online or onsite)
+    2.  Stars representing rating numbers
+    3.  Title
+    4.  Text showing onsite if onsite, otherwise no text
+    5.  Number of participants
+    6.  Description
+    7.  Button showing text: Take challenge online if online otherwise button showing: Book this room.
+
+3\. Check that we come to booking page when we press on cards 1-30 button.
+
 
 
 ***
